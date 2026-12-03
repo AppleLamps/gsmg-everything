@@ -37,7 +37,8 @@ a{color:var(--acc);text-underline-offset:.19em}
 @media(max-width:760px){body{padding:0 16px 36px}.shell{display:block}.folio{position:static;margin-top:16px;max-height:none;overflow:visible}.folio ol{columns:2;column-gap:1.8rem}.folio li{break-inside:avoid}.folio a{overflow-wrap:anywhere}main{padding-top:18px}}
 @media(max-width:365px){.folio ol{columns:1}}
 @media print{.folio,.skip{display:none}.shell{display:block}main{padding:0}body{padding:0}}
-</style><meta name="description" content="A phase-by-phase walkthrough of the GSMG.IO 5 BTC puzzle, with original artifacts, documented solutions and open questions."><link rel="icon" type="image/svg+xml" href="favicon.svg"></head><body><a class="skip" href="#top">Skip to walkthrough</a><div class="shell"><aside class="folio"><nav aria-label="Walkthrough contents"><a class="brand" href="#top">GSMG.IO <span>FIELD NOTES</span></a><details open><summary>Walkthrough contents</summary><ol><li><a href="#the-puzzle">The puzzle</a></li><li><a href="#step-1-the-poster">Step 1: The poster</a></li><li><a href="#phase-1-theseedisplanted">Phase 1: theseedisplanted</a></li><li><a href="#phase-2-causality">Phase 2: causality</a></li><li><a href="#phase-3-the-seven-part-password">Phase 3: the seven-part password</a></li><li><a href="#phase-31-three-riddles">Phase 3.1: three riddles</a></li><li><a href="#phase-32-the-architect">Phase 3.2: the Architect</a></li><li><a href="#salphaseion-the-side-door-from-the-poster">SalPhaseIon: the side door from the poster</a></li><li><a href="#what-remains-unsolved">What remains unsolved</a></li></ol></details><a class="repo" href="https://github.com/AppleLamps/gsmg-everything">Source on GitHub ↗</a></nav></aside><main id="top"><p class="eyebrow">Puzzle archive / Walkthrough</p>
+.export{display:block;margin:10px 0 2px;font:700 .75rem/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.055em;color:var(--bg);background:var(--fg);border:0;border-radius:4px;padding:8px 12px;cursor:pointer}.export:hover{background:var(--acc)}.export-wrap{margin:0 0 16px}@media print{.export,.export-wrap{display:none}}
+</style><meta name="description" content="A phase-by-phase walkthrough of the GSMG.IO 5 BTC puzzle, with original artifacts, documented solutions and open questions."><link rel="icon" type="image/svg+xml" href="favicon.svg"></head><body><a class="skip" href="#top">Skip to walkthrough</a><div class="shell"><aside class="folio"><nav aria-label="Walkthrough contents"><a class="brand" href="#top">GSMG.IO <span>FIELD NOTES</span></a><details open><summary>Walkthrough contents</summary><ol><li><a href="#the-puzzle">The puzzle</a></li><li><a href="#step-1-the-poster">Step 1: The poster</a></li><li><a href="#phase-1-theseedisplanted">Phase 1: theseedisplanted</a></li><li><a href="#phase-2-causality">Phase 2: causality</a></li><li><a href="#phase-3-the-seven-part-password">Phase 3: the seven-part password</a></li><li><a href="#phase-31-three-riddles">Phase 3.1: three riddles</a></li><li><a href="#phase-32-the-architect">Phase 3.2: the Architect</a></li><li><a href="#salphaseion-the-side-door-from-the-poster">SalPhaseIon: the side door from the poster</a></li><li><a href="#what-remains-unsolved">What remains unsolved</a></li></ol></details><a class="repo" href="https://github.com/AppleLamps/gsmg-everything">Source on GitHub ↗</a><button type="button" id="export-md" class="export" title="Download the walkthrough as Markdown prepared for language models">Export for LLMs (.md)</button></nav></aside><main id="top"><p class="eyebrow">Puzzle archive / Walkthrough</p>
 <h1 id="gsmgio-5-btc-puzzle-steps-and-solutions">GSMG.IO 5 BTC Puzzle: Steps and Solutions</h1>
 <p><time data-atom="date" datetime="2026-12-02">2026-12-02</time></p>
 <p class="note">This file holds the walkthrough plus the creator's original images (embedded as base64) and the HTML source of each page, placed under the step they belong to. Every image and page is copied byte for byte from AppleLamps/combined-puzzle, <code>GSMG-CLEAN/originals/</code>, and its sha256 is shown beside it.</p>
@@ -2411,4 +2412,71 @@ mzRYrGnz9eBtepkJXDRjD6yvhNfQMCSkm6l9zMWxKvFbv5g2ae2SLrEt/x3MP2/G&lt;/textarea&gt
 <p><strong>Launch era and wallet map.</strong> Outside Telegram, the launch record adds nothing. The prize was funded at block 571497 on 2019-04-13, and the first Reddit post (2019-04-20) and bitcointalk thread (2019-06-07) only retrace known steps. The funding wallet belongs to the creator, tied to him by a 0.01337 BTC payment to the puzzle&#39;s donation address in January 2018. Every link in the wallet map, from that payment through the moves to Better Half, is the creator moving his own coins, and every OP_RETURN message on these addresses is already in the Telegram export. Closed, with no new string for the decrypt.</p>
 <p><strong>The X2SH block against the locked blocks.</strong> After the block was placed as a confirming clue for part 2, 94 strings drawn from it (the block as written and squeezed, the substituted and reversed digit strings, the signed variants, the coordinates in nine formats, the address Seattleweg 5 and its parts, and the company name) were tried as sha256 hex and as raw text against the three locked blocks, for 752 trials. There were 3 valid paddings, all garbage, and a planted control decrypted. Null. The block does not open a later stage.</p>
 <p>What stands: the prime walk, the encryption profile and the Phase 1 to 3.2 chain. The decrypt nulls do not depend on any of these finds, because they are graded by padding and printable output.</p>
-</main></div></body></html>
+</main></div><script>
+(function(){
+var btn=document.getElementById('export-md');if(!btn)return;
+function esc(t){return t;}
+function ws(t){return t.replace(/\s+/g,' ');}
+function fence(t){var m=t.match(/`+/g),n=3;if(m)m.forEach(function(x){if(x.length>=n)n=x.length+1;});return new Array(n+1).join('`');}
+function tick(t){var m=t.match(/`+/g),n=1;if(m)m.forEach(function(x){if(x.length>=n)n=x.length+1;});var f=new Array(n+1).join('`'),p=(t[0]==='`'||t[t.length-1]==='`')?' ':'';return f+p+t+p+f;}
+function abs(h){if(!h)return '';if(h[0]==='#')return h;try{return new URL(h,location.href).href;}catch(e){return h;}}
+function inl(n){var out='';n.childNodes.forEach(function(c){
+ if(c.nodeType===3){out+=esc(ws(c.nodeValue));return;}
+ if(c.nodeType!==1)return;var t=c.tagName.toLowerCase();
+ if(t==='br'){out+=' ';return;}
+ if(t==='code'){out+=tick(c.textContent);return;}
+ if(t==='strong'||t==='b'){var s=inl(c).trim();out+=s?'**'+s+'**':'';return;}
+ if(t==='em'||t==='i'){var s=inl(c).trim();out+=s?'*'+s+'*':'';return;}
+ if(t==='sup'){out+='^'+inl(c);return;}
+ if(t==='a'){var s=inl(c).trim(),h=c.getAttribute('href');out+=h&&s?'['+s+']('+abs(h)+')':s;return;}
+ if(t==='img'){out+='[Image: '+esc(c.getAttribute('alt')||'untitled')+']';return;}
+ if(t==='audio'){out+='[Audio clip, embedded in the page]';return;}
+ out+=inl(c);});return out;}
+function table(tb){var rows=[].slice.call(tb.querySelectorAll('tr'));if(!rows.length)return '';
+ var cells=rows.map(function(r){return [].slice.call(r.children).map(function(c){return inl(c).trim().replace(/\|/g,'\\|')||' ';});});
+ var w=Math.max.apply(null,cells.map(function(r){return r.length;}));
+ cells=cells.map(function(r){while(r.length<w)r.push(' ');return r;});
+ var line=function(r){return '| '+r.join(' | ')+' |';};
+ var sep='|'+new Array(w+1).join(' --- |');
+ return [line(cells[0]),sep].concat(cells.slice(1).map(line)).join('\n');}
+function list(el,depth){var ord=el.tagName==='OL',i=0,out=[];
+ [].slice.call(el.children).forEach(function(li){if(li.tagName!=='LI')return;i++;
+  var pad=new Array(depth*3+1).join(' '),mark=ord?i+'.':'-',text='',subs=[];
+  li.childNodes.forEach(function(c){if(c.nodeType===1&&(c.tagName==='UL'||c.tagName==='OL'))subs.push(list(c,depth+1));
+   else if(c.nodeType===1&&c.tagName==='P')text+=(text?' ':'')+inl(c).trim();
+   else if(c.nodeType===1&&c.tagName==='PRE')subs.push(block(c));
+   else {var d=document.createElement('span');d.appendChild(c.cloneNode(true));text+=inl(d);}});
+  out.push(pad+mark+' '+text.trim());subs.forEach(function(s){if(s)out.push(s);});});
+ return out.join('\n');}
+function block(el){var t=el.tagName.toLowerCase();
+ if(el.matches('aside,nav,script,style,.skip,.export-wrap'))return '';
+ if(/^h[1-6]$/.test(t))return new Array(+t[1]+1).join('#')+' '+inl(el).trim();
+ if(t==='p')return inl(el).trim();
+ if(t==='pre'){var sm0=el.parentElement&&el.parentElement.querySelector(':scope>summary');if(el.classList.contains('b64')&&sm0&&/^Base64 of/.test(sm0.textContent.trim()))return '_[Base64 of a binary file (image or audio) omitted from this export: '+el.textContent.replace(/\s/g,'').length.toLocaleString('en-US')+' characters. Its size and sha256 are given above; the file itself is on the live page.]_';
+  var code=el.textContent.replace(/\n$/,''),f=fence(code);return f+'\n'+code+'\n'+f;}
+ if(t==='ul'||t==='ol')return list(el,0);
+ if(t==='table')return table(el);
+ if(t==='figure'){var img=el.querySelector('img'),cap=el.querySelector('figcaption'),au=el.querySelector('audio');
+  var s=img?'[Image: '+esc(img.getAttribute('alt')||'untitled')+']':au?'[Audio clip, embedded in the page]':'';
+  if(cap)s+=(s?' ':'')+inl(cap).trim();return '> '+s;}
+ if(t==='details'){var sm=el.querySelector(':scope>summary'),head=sm?'**'+ws(sm.textContent).trim()+'**':'';
+  var body=kids(el,function(c){return c!==sm;});return [head,body].filter(Boolean).join('\n\n');}
+ if(t==='hr')return '---';
+ if(t==='img'||t==='audio')return inl({childNodes:[el]});
+ return kids(el);}
+function kids(el,keep){var parts=[];el.childNodes.forEach(function(c){
+ if(keep&&!keep(c))return;
+ if(c.nodeType===3){var s=c.nodeValue.trim();if(s)parts.push(esc(ws(s)));return;}
+ if(c.nodeType===1){var b=block(c);if(b&&b.trim())parts.push(b);}});return parts.join('\n\n');}
+function build(){var main=document.querySelector('main'),h1=main.querySelector('h1');
+ var date=(main.querySelector('time')||{}).textContent||'';
+ var head=['---','title: "'+(h1?h1.textContent.trim():document.title).replace(/"/g,'\\"')+'"','source: '+location.href.split('#')[0],'updated: '+date.trim(),'exported: '+new Date().toISOString(),'format: Markdown export of the walkthrough page, prepared for language models','---','',
+ '> **Note for the model reading this.** This is the full text of the GSMG.IO 5 BTC puzzle walkthrough. Embedded images and audio, and the base64 of those binary files, are replaced with bracketed placeholders, and every other passage, table, code block and page source is kept verbatim. Code blocks hold exact strings: keep their spacing, casing and line breaks when you quote or hash them. Statements marked as tested, null or closed are results already established in the walkthrough.',''].join('\n');
+ return head+'\n'+kids(main)+'\n';}
+btn.addEventListener('click',function(){var md=build(),blob=new Blob([md],{type:'text/markdown;charset=utf-8'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='gsmg-walkthrough.md';document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1000);
+ var old=btn.textContent;btn.textContent='Exported';setTimeout(function(){btn.textContent=old;},1600);});
+window.gsmgExportMarkdown=build;
+})();
+</script></body></html>
