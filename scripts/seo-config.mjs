@@ -6,16 +6,20 @@ export const SITE_URL = `${SITE_ORIGIN}${SITE_PATH}/`;
 export const PAGE = {
   path: '/',
   lastmod: '2026-12-03',
+  ogImage: 'og-image.png',
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt:
+    'GSMG.IO 5 BTC Puzzle Walkthrough — field notes style title card on warm paper background.',
+  twitterCard: 'summary_large_image',
   title: 'GSMG.IO 5 BTC Puzzle Walkthrough | Steps & Solutions',
   description:
     'A phase-by-phase walkthrough of the GSMG.IO 5 BTC puzzle, with original artifacts, documented solutions and open questions.',
   headline: 'GSMG.IO 5 BTC Puzzle: Steps and Solutions',
   datePublished: '2026-12-02',
-  dateModified: '2026-12-02',
+  dateModified: '2026-12-03',
   authorName: 'Apple Lamps',
   authorUrl: 'https://github.com/AppleLamps',
-  ogImage: 'favicon.svg',
-  twitterCard: 'summary',
 };
 
 export function jsonLdGraph() {
@@ -69,6 +73,9 @@ export function headMetaHtml() {
 <meta property="og:url" content="${SITE_URL}">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="${ogImageUrl}">
+<meta property="og:image:width" content="${PAGE.ogImageWidth}">
+<meta property="og:image:height" content="${PAGE.ogImageHeight}">
+<meta property="og:image:alt" content="${PAGE.ogImageAlt}">
 <meta name="twitter:card" content="${PAGE.twitterCard}">
 <meta name="twitter:title" content="${PAGE.title}">
 <meta name="twitter:description" content="${PAGE.description}">
