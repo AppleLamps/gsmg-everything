@@ -2390,7 +2390,7 @@ mzRYrGnz9eBtepkJXDRjD6yvhNfQMCSkm6l9zMWxKvFbv5g2ae2SLrEt/x3MP2/G&lt;/textarea&gt
 <p>What stands: the prime walk, the encryption profile and the Phase 1 to 3.2 chain. The decrypt nulls do not depend on any of these finds, because they are graded by padding and printable output.</p>
 </main><script>
 (function(){
-var btn=document.getElementById('export-md');if(!btn)return;
+var btn=document.getElementById('export-md');if(!btn)return;var label=btn.textContent;
 function esc(t){return t;}
 function ws(t){return t.replace(/\s+/g,' ');}
 function fence(t){var m=t.match(/`+/g),n=3;if(m)m.forEach(function(x){if(x.length>=n)n=x.length+1;});return new Array(n+1).join('`');}
@@ -2434,7 +2434,7 @@ function block(el){var t=el.tagName.toLowerCase();
  if(t==='table')return table(el);
  if(t==='figure'){var img=el.querySelector('img'),cap=el.querySelector('figcaption'),au=el.querySelector('audio');
   var s=img?'[Image: '+esc(img.getAttribute('alt')||'untitled')+']':au?'[Audio clip, embedded in the page]':'';
-  if(cap)s+=(s?' ':'')+inl(cap).trim();return '> '+s;}
+  if(cap)s+=(s?' ':'')+inl(cap).trim();var rest=kids(el,function(c){return !(c.nodeType===1&&/^(IMG|AUDIO|FIGCAPTION)$/.test(c.tagName));});return '> '+s+(rest?'\n\n'+rest:'');}
  if(t==='details'){var sm=el.querySelector(':scope>summary'),head=sm?'**'+ws(sm.textContent).trim()+'**':'';
   var body=kids(el,function(c){return c!==sm;});return [head,body].filter(Boolean).join('\n\n');}
  if(t==='hr')return '---';
@@ -2446,13 +2446,13 @@ function kids(el,keep){var parts=[];el.childNodes.forEach(function(c){
  if(c.nodeType===1){var b=block(c);if(b&&b.trim())parts.push(b);}});return parts.join('\n\n');}
 function build(){var main=document.querySelector('main'),h1=main.querySelector('h1');
  var date=(main.querySelector('time')||{}).textContent||'';
- var head=['---','title: "'+(h1?h1.textContent.trim():document.title).replace(/"/g,'\\"')+'"','source: '+location.href.split('#')[0],'updated: '+date.trim(),'exported: '+new Date().toISOString(),'format: Markdown export of the walkthrough page, prepared for language models','---','',
- '> **Note for the model reading this.** This is the full text of the GSMG.IO 5 BTC puzzle walkthrough. Embedded images and audio, and the base64 of those binary files, are replaced with bracketed placeholders, and every other passage, table, code block and page source is kept verbatim. Code blocks hold exact strings: keep their spacing, casing and line breaks when you quote or hash them. Statements marked as tested, null or closed are results already established in the walkthrough.',''].join('\n');
+ var head=['---','title: "'+(h1?h1.textContent.trim():document.title).replace(/"/g,'\\"')+'"','source: '+location.href.split('#')[0],'updated: '+date.trim(),'exported: '+new Date().toISOString(),'format: Markdown export of the walkthrough page, prepared for language models','','---','',
+ '> **Note for the model reading this.** This is the full text of the GSMG.IO 5 BTC puzzle walkthrough. Embedded images and audio, and the base64 of those binary files, are replaced with bracketed placeholders, and all other text and tables are kept in full. Code blocks and page sources are kept verbatim and hold exact strings: keep their spacing, casing and line breaks when you quote or hash them. Statements marked as tested, null or closed are results already established in the walkthrough.',''].join('\n');
  return head+'\n'+kids(main)+'\n';}
 btn.addEventListener('click',function(){var md=build(),blob=new Blob([md],{type:'text/markdown;charset=utf-8'}),a=document.createElement('a');
  a.href=URL.createObjectURL(blob);a.download='gsmg-walkthrough.md';document.body.appendChild(a);a.click();
  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1000);
- var old=btn.textContent;btn.textContent='Exported';setTimeout(function(){btn.textContent=old;},1600);});
+ clearTimeout(btn._t);btn.textContent='Exported';btn._t=setTimeout(function(){btn.textContent=label;},1600);});
 window.gsmgExportMarkdown=build;
 })();
 </script></body></html>
