@@ -5,7 +5,7 @@ export const SITE_URL = `${SITE_ORIGIN}${SITE_PATH}/`;
 
 export const PAGE = {
   path: '/',
-  lastmod: '2026-12-03',
+  lastmod: '2026-12-05',
   ogImage: 'og-image.png',
   ogImageWidth: 1200,
   ogImageHeight: 630,
@@ -17,7 +17,7 @@ export const PAGE = {
     'A phase-by-phase walkthrough of the GSMG.IO 5 BTC puzzle, with original artifacts, documented solutions and open questions.',
   headline: 'GSMG.IO 5 BTC Puzzle: Steps and Solutions',
   datePublished: '2026-12-02',
-  dateModified: '2026-12-03',
+  dateModified: '2026-12-05',
   authorName: 'Apple Lamps',
   authorUrl: 'https://github.com/AppleLamps',
 };
